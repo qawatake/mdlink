@@ -22,17 +22,18 @@
 ## インストール手順
 1. https://github.com/qawatake/mdlink/releases/latest から `mdlink.alfredworkflow` をダウンロード.
 2. ダウンロードしたファイルを開けば, Alfred が自動的に workflow を追加してくれる (はず).
-3. Google Chrome あるいは Brave Browser を使用する場合, ↓が必要.
-    1. ブラウザを起動.
-    2. ツールバー: [View] -> [Developer] -> [Allow JavaScript from Apple Events]
+3. URL に `#見出し` が付いたページで, 見出しもタイトルに含めたい場合は, ブラウザで Apple Events からの JavaScript を許可する (無くても, タブのタイトルでリンクは作れる).
+    - Chrome 系: ツールバー: [View] -> [Developer] -> [Allow JavaScript from Apple Events]
+    - Safari: 開発メニュー (または Settings の Developer) の [Allow JavaScript from Apple Events]
+
+## しくみ
+- ブラウザが最前面のときは, 表示中のタブの URL とタイトルをブラウザに直接たずねる. ページの HTML は読まない.
+- URL に `#見出し` があるときだけ, その id の見出しの文字をページにたずね, タイトルの頭に付ける.
+- そうでないとき (およびブラウザの結果を出した後) は, クリップボードの URL を取りに行き (5 秒で打ち切り), `<title>` (無ければ `og:title`) を使う.
 
 ## workflow を構成するファイル
-- `main.sh`: シュルスクリプト. AppleScript と Go の橋渡し的な処理を行う.
-- `mdlink`: バイナリファイル. この workflow の中心的な役割を持つ. `GOOS=darwin go build` によって生成する.
-  - `main.go`
-  - `entity.go`
-  - `go.mod`
-- `appscript/url_from_*.scpt`: AppleScript. ブラウザから現在開いているページの URL を取得し, 標準出力に吐き出す.
-- `appscript/html_from_*.scpt`: AppleScript. ブラウザから現在開いているページの HTML のソースを取得し, 標準出力に吐き出す.
-- `appscript/frontmost_appname.scpt`: AppleScript. 最前面にあるアプリ名を取得し, 標準出力に吐き出す.
+- `mdlink.js`: JavaScript for Automation (JXA) のスクリプト. Alfred の Script Filter から `osascript -l JavaScript mdlink.js` で呼ばれ, Script Filter の JSON を返す. ビルドは不要.
+- `test.js`: `mdlink.js` のうち macOS に触れない関数のテスト. `make test` で走る.
+- `<UID>.png`: Script Filter (キーワード) ごとのアイコン. Alfred は部品の UID と同じ名前の画像を読む. 中身は `icon.png` と同じ.
 - `info.plist`: XML ファイル. Alfred Workflow の全体構成を記述したもの. Alfred によって自動的に生成される.
+- `make workflow` で, リリース用の `mdlink.alfredworkflow` を作る.
