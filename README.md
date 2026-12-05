@@ -34,5 +34,6 @@
 ## workflow を構成するファイル
 - `mdlink.js`: JavaScript for Automation (JXA) のスクリプト. Alfred の Script Filter から `osascript -l JavaScript mdlink.js` で呼ばれ, Script Filter の JSON を返す. ビルドは不要.
 - `test.js`: `mdlink.js` のうち macOS に触れない関数のテスト. `make test` で走る.
+- `<UID>.png`: Script Filter (キーワード) ごとのアイコン. Alfred は部品の UID と同じ名前の画像を読む. 中身は `icon.png` と同じ.
 - `info.plist`: XML ファイル. Alfred Workflow の全体構成を記述したもの. Alfred によって自動的に生成される.
 - `make workflow` で, リリース用の `mdlink.alfredworkflow` を作る.

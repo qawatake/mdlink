@@ -6,4 +6,4 @@ test:
 # Package the workflow for a GitHub release.
 workflow:
 	rm -f mdlink.alfredworkflow
-	zip -q mdlink.alfredworkflow info.plist icon.png mdlink.js
+	zip -q mdlink.alfredworkflow info.plist icon.png *-*-*-*-*.png mdlink.js
